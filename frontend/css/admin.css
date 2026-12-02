@@ -1,0 +1,51 @@
+.order-detail-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+.order-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.order-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface);
+}
+.order-item p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+.order-customer h2 {
+  margin-top: 8px;
+}
+.order-customer p {
+  line-height: 1.55;
+}
+@media (max-width: 620px) {
+  .admin-main {
+    padding: 18px;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar .brand {
+    color: #fff;
+  }
+  .order-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .order-item {
+    grid-template-columns: 56px 1fr auto;
+  }
+  .order-item img {
+    width: 56px;
+    height: 56px;
+  }
+}

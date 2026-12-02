@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Order confirmed — ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+    <main class="container">
+      <div class="success-card" id="confirmation"></div>
+    </main>
+    <footer id="footer"></footer>
+    <script src="/js/api.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        ShopEase.shell();
+        ShopEase.footer();
+        let o;
+        try {
+          o = JSON.parse(localStorage.getItem("shopease_last_order"));
+        } catch (_) {}
+        if (!o) {
+          document.querySelector("#confirmation").innerHTML =
+            '<h2>No recent order found</h2><a class="btn btn-primary" href="/account.html">View order history</a>';
+          return;
+        }
+        document.querySelector("#confirmation").innerHTML =
+          `<div class="success-icon">✓</div><h1>Thank you for your order!</h1><p>Your order <strong>${o.orderNumber}</strong> has been confirmed.</p><p>${o.items.map((i) => `${i.quantity} × ${i.Product?.name || "Product"}`).join("<br>")}</p><h2>${ShopEase.money(o.totalAmount)}</h2><p><strong>Payment:</strong> ${o.paymentMethod}</p><p><strong>Delivery:</strong> ${o.deliveryAddress}</p><br><a class="btn btn-primary" href="/account.html">View Order History</a> <a class="btn btn-outline" href="/products.html">Continue Shopping</a>`;
+      });
+    </script>
+  </body>
+</html>

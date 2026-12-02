@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ShopEase — Modern shopping</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">New season collection</span>
+            <h1>Find everyday favorites.</h1>
+            <p>Thoughtfully selected essentials for your home, wardrobe and everyday life.</p>
+            <a class="btn btn-primary" href="/products.html">Shop all products →</a>
+          </div>
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+              alt="Modern ShopEase store"
+            />
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Browse</span>
+              <h2>Shop by category</h2>
+            </div>
+          </div>
+          <div class="categories" id="categories">
+            <div class="empty">Loading categories...</div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Popular now</span>
+              <h2>Featured products</h2>
+            </div>
+            <a href="/products.html">View all →</a>
+          </div>
+          <div class="product-grid" id="featured">
+            <div class="empty">Loading products...</div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Just arrived</span>
+              <h2>Latest products</h2>
+            </div>
+          </div>
+          <div class="product-grid" id="latest">
+            <div class="empty">Loading products...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="footer"></footer>
+    <script src="/js/api.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        ShopEase.shell();
+        ShopEase.footer();
+        try {
+          const [cats, featured, latest] = await Promise.all([
+            ShopEase.request("/categories"),
+            ShopEase.request("/products/featured"),
+            ShopEase.request("/products?limit=8")
+          ]);
+          document.querySelector("#categories").innerHTML = cats
+            .map(
+              (c) => `<a class="category-card" href="/products.html?category=${c.id}">${c.name}</a>`
+            )
+            .join("");
+          document.querySelector("#featured").innerHTML =
+            featured.map(ShopEase.productCard).join("") ||
+            '<div class="empty">No featured products</div>';
+          document.querySelector("#latest").innerHTML =
+            latest.products.map(ShopEase.productCard).join("") ||
+            '<div class="empty">No products</div>';
+          ShopEase.bindAddButtons();
+        } catch (e) {
+          ShopEase.toast(e.message);
+        }
+      });
+    </script>
+  </body>
+</html>

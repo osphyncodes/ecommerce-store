@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout — ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+    <main class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Secure checkout</span>
+            <h2>Delivery details</h2>
+          </div>
+        </div>
+        <div class="checkout-layout">
+          <form id="checkout-form" class="auth-card" style="width: 100%">
+            <div class="error" role="alert"></div>
+            <div class="checkout-grid">
+              <div class="form-group">
+                <label>Full name</label><input class="form-control" name="fullName" required />
+              </div>
+              <div class="form-group">
+                <label>Email address</label
+                ><input class="form-control" name="email" type="email" required />
+              </div>
+              <div class="form-group">
+                <label>Phone country code</label>
+                <select
+                  class="form-control"
+                  name="phoneCountryCode"
+                  id="checkout-country-code"
+                  required
+                ></select>
+              </div>
+              <div class="form-group">
+                <label>Phone number (local number)</label>
+                <input
+                  class="form-control"
+                  name="phoneNumber"
+                  type="tel"
+                  autocomplete="tel-national"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>City</label><input class="form-control" name="city" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Delivery address</label
+              ><input class="form-control" name="deliveryAddress" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Place Order</button>
+          </form>
+          <aside class="summary" id="checkout-summary"></aside>
+        </div>
+      </div>
+    </main>
+    <footer id="footer"></footer>
+    <script src="/js/api.js"></script>
+    <script src="/js/checkout.js"></script>
+  </body>
+</html>
